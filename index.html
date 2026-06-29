@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Planet Match — a personality quiz that matches you to a planet in our solar system. Discover your cosmic identity." />
+  <title>Planet Match — Discover Your Cosmic Identity</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ STARFIELD BACKGROUND ============ -->
+  <div class="starfield" aria-hidden="true">
+    <div class="stars stars--small"></div>
+    <div class="stars stars--medium"></div>
+    <div class="stars stars--large"></div>
+  </div>
+
+  <!-- ============ HERO / INTRO SECTION ============ -->
+  <section id="hero" class="section section--visible">
+    <div class="hero__content">
+      <p class="hero__pre-title">✦ A Cosmic Personality Quiz ✦</p>
+      <h1 class="hero__title">Planet<span class="hero__title-accent">Match</span></h1>
+      <p class="hero__tagline">
+        Answer a few questions and discover which planet in our solar system
+        mirrors your personality. Your cosmic identity awaits.
+      </p>
+      <button id="btn-start" class="btn btn--primary">
+        <span class="btn__text">Start Quiz</span>
+        <span class="btn__icon">→</span>
+      </button>
+    </div>
+
+    <!-- Decorative orbit rings -->
+    <div class="hero__orbit hero__orbit--1" aria-hidden="true"></div>
+    <div class="hero__orbit hero__orbit--2" aria-hidden="true"></div>
+    <div class="hero__orbit hero__orbit--3" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ QUIZ SECTION ============ -->
+  <section id="quiz" class="section">
+    <div class="quiz__container glass-card">
+
+      <!-- Progress bar -->
+      <div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress__track">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+        <span class="progress__label" id="progress-label"></span>
+      </div>
+
+      <!-- Question card (populated by JS) -->
+      <div class="question" id="question-card">
+        <h2 class="question__title" id="question-title"></h2>
+        <div class="question__options" id="question-options"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="quiz__nav">
+        <button id="btn-prev" class="btn btn--ghost">← Back</button>
+        <button id="btn-next" class="btn btn--primary btn--sm">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT SECTION ============ -->
+  <section id="result" class="section">
+    <div class="result__container">
+
+      <!-- Planet visual -->
+      <div class="planet-visual">
+        <div class="planet-visual__glow" aria-hidden="true"></div>
+        <div class="planet-visual__sphere">
+          <div class="planet-visual__ring" aria-hidden="true"></div>
+        </div>
+        <div class="planet-visual__orbit-dots" aria-hidden="true">
+          <span class="orbit-dot orbit-dot--1"></span>
+          <span class="orbit-dot orbit-dot--2"></span>
+          <span class="orbit-dot orbit-dot--3"></span>
+        </div>
+        <div class="planet-visual__orbit-ring" aria-hidden="true"></div>
+      </div>
+
+      <!-- Loading overlay (shown during API fetch) -->
+      <div id="loading-overlay" class="loading-overlay" hidden>
+        <div class="loading-spinner">
+          <div class="loading-spinner__orbit">
+            <span class="loading-spinner__dot"></span>
+          </div>
+          <span class="loading-spinner__label">Fetching cosmic data…</span>
+        </div>
+      </div>
+
+      <!-- Error / retry (shown on fetch failure) -->
+      <div id="error-card" class="error-card glass-card" hidden>
+        <div class="error-card__icon">⚠️</div>
+        <p class="error-card__message">Couldn’t reach the stars right now.</p>
+        <p class="error-card__sub">Using our onboard data instead.</p>
+        <button id="btn-retry" class="btn btn--ghost">Try Again</button>
+      </div>
+
+      <!-- Result card -->
+      <div class="result-card glass-card" id="result-card">
+        <p class="result-card__label">Your Cosmic Match</p>
+        <h2 class="result-card__planet-name" id="result-planet-name"></h2>
+        <p class="result-card__description" id="result-description"></p>
+
+        <!-- Real data stats with SVG icons (populated by JS) -->
+        <div class="result-card__stats result-card__stats--api" id="result-stats-api"></div>
+
+        <!-- Personality stats -->
+        <h3 class="result-card__section-title">Personality Traits</h3>
+        <div class="result-card__stats" id="result-stats"></div>
+      </div>
+
+      <!-- Moons / Facts carousel -->
+      <div class="carousel glass-card" id="carousel-card">
+        <h3 class="carousel__title">Moons &amp; Facts</h3>
+        <div class="carousel__track-wrapper">
+          <div class="carousel__track" id="carousel-track"></div>
+        </div>
+        <div class="carousel__controls">
+          <button class="carousel__btn" id="carousel-prev" aria-label="Previous slide">‹</button>
+          <div class="carousel__dots" id="carousel-dots"></div>
+          <button class="carousel__btn" id="carousel-next" aria-label="Next slide">›</button>
+        </div>
+      </div>
+
+      <!-- Restart -->
+      <button id="btn-restart" class="btn btn--primary">
+        <span class="btn__text">Retake Quiz</span>
+        <span class="btn__icon">↻</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
